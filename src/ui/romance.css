@@ -1,0 +1,67 @@
+.winter { --winter-gold:#e8c89b; --winter-ink:#fff3e9; position:fixed;inset:0;z-index:12;pointer-events:none;color:var(--winter-ink);font-family:"Songti SC","Noto Serif SC",serif; }
+.winter *, .winter-dialog *, .winter-frost * { box-sizing:border-box; }
+.winter button, .winter a, .winter-dialog button, .winter-dialog textarea, .winter-frost button { pointer-events:auto; }
+.winter button, .winter-dialog button, .winter-frost button { font:inherit;cursor:pointer; }
+.winter button:focus-visible, .winter a:focus-visible, .winter-dialog :focus-visible, .winter-frost button:focus-visible { outline:2px solid #f6c8db;outline-offset:5px; }
+.winter-header { position:absolute;top:28px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;gap:20px; }
+.winter-wordmark { color:#eee1ce;text-decoration:none;font-size:19px;letter-spacing:4px; }
+.winter-edition { font:11px/1.5 system-ui;letter-spacing:3px;color:#c3b4bd; }
+.winter-small { color:#d9c4bf;border:0;border-bottom:1px solid #957e81;background:transparent;padding:8px 0;font-size:14px!important; }
+.winter-heading { position:absolute;left:7%;top:19%;width:350px;max-width:36vw;text-shadow:0 3px 18px #080610; }
+.winter-eyebrow { font:12px/1.6 system-ui!important;letter-spacing:3px;color:#d9b991;margin:0 0 18px; }
+.winter-heading h2 { font-size:clamp(30px,3.7vw,54px);font-weight:400;line-height:1.5;letter-spacing:5px;margin:0 0 24px; }
+.winter-subtitle { font-size:16px;line-height:2;color:#cdbdc8;max-width:250px; }
+.winter-days { display:block;margin-top:25px;color:#ebcaa7;font-size:15px; }
+.winter-ornaments { position:absolute;right:6%;top:25%;display:flex;flex-direction:column;gap:15px;align-items:center; }
+.winter-star { background:#241b2b80;color:#8b7d91;border:1px solid #c4a4bd33;width:48px;height:48px;border-radius:50%;font-size:26px!important;transition:color .4s,box-shadow .4s,transform .4s; }
+.winter-star:hover { transform:scale(1.12); }
+.winter-star:nth-child(2n) { margin-right:32px; }
+.winter-star.is-lit { color:#ffe0a4;border-color:#f7d9ab;box-shadow:0 0 26px #e6b98066,inset 0 0 15px #eac2d72e; }
+.winter-star-caption { position:absolute;right:4%;bottom:23%;font-size:14px;color:#dac4c8;writing-mode:vertical-rl;letter-spacing:3px;max-height:220px; }
+.winter-dock { position:absolute;bottom:68px;left:50%;transform:translateX(-50%);display:flex;border:1px solid #e5c3c12e;background:linear-gradient(120deg,#2b2333c9,#0b0d19c9);backdrop-filter:blur(20px);border-radius:22px;padding:12px 18px;gap:7px;box-shadow:0 15px 60px #0005; }
+.winter-nav { display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;color:#e8d5cf;min-width:94px;padding:6px 12px;border-radius:12px;transition:background .25s; }
+.winter-nav:hover { background:#f5c3d51a; }
+.winter-nav span:first-child { font-size:26px;color:#e1bc9c;line-height:1.2; }
+.winter-nav span:last-child { font-size:14px;white-space:nowrap; }
+.winter-credit { position:absolute;bottom:18px;left:20px;right:20px;text-align:center;font:11px/1.5 system-ui;color:#ab99aa; }
+.winter-credit a { color:inherit;text-underline-offset:3px; }
+.winter-toast { position:absolute;bottom:190px;left:50%;transform:translate(-50%,10px);width:max-content;max-width:85vw;background:#231c2df2;border:1px solid #b390a652;border-radius:16px;padding:16px 25px;text-align:center;font-size:16px;line-height:1.8;opacity:0;transition:opacity .3s,transform .3s; }
+.winter-toast.visible { opacity:1;transform:translate(-50%,0); }
+.winter-dialog { color:#f5e6df;background:linear-gradient(145deg,#292333,#111321);border:1px solid #d0a7bc55;border-radius:25px;padding:0;width:min(780px,92vw);max-height:86dvh;box-shadow:0 30px 120px #0009;font:16px/1.85 "Songti SC",serif; }
+.winter-dialog::backdrop { background:#040710a8;backdrop-filter:blur(9px); }
+.winter-dialog-body { padding:44px;overflow-wrap:anywhere; }
+.winter-dialog h2 { font-weight:400;font-size:30px;line-height:1.5;letter-spacing:2px;margin:0 0 12px;padding-right:18px; }
+.winter-dialog h3 { font-size:23px;font-weight:400; }
+.winter-close { position:sticky;float:right;top:14px;right:17px;margin:12px 15px -44px 0;z-index:1;border:1px solid #d6bdc033;border-radius:50%;background:#302738;color:#e8d3dc;width:36px;height:36px;font:24px/1 system-ui!important; }
+.winter-muted { color:#c4b4c1;font-size:15px;line-height:1.9; }
+.winter-progress { font-size:14px;color:#e0c496; }
+.winter-button { background:linear-gradient(115deg,#f0d4b1,#deb2c3);color:#302334;border:0;border-radius:12px;padding:13px 22px;min-height:48px;font-size:16px!important; }
+.winter-memory-grid,.winter-gift-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 5px; }
+.winter-memory { background:#ffffff05;border:1px solid #b892aa55;border-radius:16px;color:#f4e4dc;padding:16px 12px;min-height:290px;text-align:center;font-size:15px!important; }
+.winter-memory-front,.winter-memory-back { display:flex;flex-direction:column;gap:14px;align-items:center; }
+.winter [hidden], .winter-dialog [hidden] { display:none!important; }
+.winter-memory-front small { color:#beacbd;font-size:14px; }
+.winter-memory-symbol { font-size:70px;line-height:1.8;color:#e5c49c; }
+.winter-memory-back { animation:winter-rise .5s ease; }
+.winter-memory-back img { width:100%;height:145px;object-fit:cover;border-radius:9px; }
+.winter-memory-back small { color:#cdb595;font-size:14px; }
+.winter-memory-back strong { font-size:19px;font-weight:400; }
+.winter-photo-placeholder { display:grid;place-items:center;width:100%;height:110px;background:radial-gradient(ellipse,#99658444,transparent);font-size:55px;color:#dfbc9a; }
+.winter-gift { display:flex;flex-direction:column;align-items:center;gap:15px;border:1px solid #c5a2b34d;background:#b584a00c;border-radius:16px;color:#efddd2;padding:28px 12px; }
+.winter-gift strong { font-weight:400;font-size:20px; }.winter-gift small { font-size:14px;color:#bcadbd; }
+.winter-gift-box { display:grid;place-items:center;background:linear-gradient(90deg,transparent 43%,#e5c49c 43%,#e5c49c 55%,transparent 55%),linear-gradient(0deg,#9b6b80 44%,#e5c49c 44%,#e5c49c 56%,#9b6b80 56%);box-shadow:0 12px 25px #0003;width:75px;height:75px;font-size:33px;border-radius:7px;color:#fff1d8;transition:transform .5s,opacity .5s; }
+.gift-1 .winter-gift-box { filter:hue-rotate(30deg); }.gift-2 .winter-gift-box { filter:hue-rotate(280deg); }
+.unwrapping .winter-gift-box { transform:translateY(-35px) rotate(15deg) scale(1.2);opacity:0; }
+.winter-seal { display:block;margin:36px auto;background:radial-gradient(circle,#ae6776,#743b51);border:3px double #cf95a2;color:#edbfbb;border-radius:50%;width:88px;height:88px;font-size:42px!important;box-shadow:0 9px 25px #0005; }
+.winter-letter { border-top:1px solid #ad88964d;margin-top:25px;padding:12px 0;font-size:18px;line-height:2.2; }.winter-letter.is-revealed { animation:winter-rise .7s ease; }.winter-signature { text-align:right;color:#e5bd9b; }.winter-letter audio { width:100%; }
+.winter-moods { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0; }.winter-moods .winter-button,.winter-date-options .winter-button { background:#ffffff06;border:1px solid #b58d9c50;color:#e8d3ca; }.winter-button[aria-pressed=true] { background:#be91a329;border-color:#f2cfac;box-shadow:inset 0 0 0 1px #f2cfac; }
+.winter-response:empty,.winter-date-result:empty { display:none; }.winter-response,.winter-date-result { background:#ad76940d;border:1px solid #be96ab33;border-radius:16px;padding:24px;margin-top:24px; }.winter-response h3,.winter-date-result h3 { margin-top:0; }
+.winter-date-options { display:grid;gap:12px;margin:25px 0; }.winter-date-options button { text-align:left; }.winter-wish { display:grid;gap:16px; }.winter-wish textarea { width:100%;background:#090c17aa;border:1px solid #ad91a155;border-radius:12px;padding:16px;color:#f3e6df;font:16px/1.8 inherit;resize:vertical; }.winter-wish-star { font-size:65px;text-align:center;color:#e5c49c;margin:20px; }.wish-sent .winter-wish-star { animation:winter-flight 1s ease; }
+.winter-frost { position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 60%,#67415d,#101528 70%);color:#f7edeb;text-align:center;font-family:"Songti SC",serif; }.winter-frost-copy { position:absolute;inset:27% 20px auto;pointer-events:none; }.winter-frost-copy h2 { font-size:clamp(28px,5vw,50px);font-weight:400;line-height:1.6;letter-spacing:4px; }.winter-frost-copy p { font-size:17px;line-height:1.8; }.winter-frost-canvas { position:absolute;inset:0;width:100%;height:100%;opacity:.87;touch-action:none;cursor:crosshair; }.winter-frost-progress { position:absolute;bottom:150px;left:10%;right:10%;color:#27263f;pointer-events:none;font-size:16px;text-shadow:0 1px 8px #fff8; }.winter-frost-open { position:absolute;bottom:75px;left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 5px 35px #26233a55; }
+body.winter-mode #greeting,body.winter-mode #intro-poetry,body.winter-mode .hint,body.winter-mode .brand-mark,body.winter-mode #btn-tree-share,body.winter-mode #btn-tree-share-manage { display:none!important; }
+body.winter-mode .toolbar-restore { bottom:200px;right:25px;top:auto; }.winter-mode .toolbar { z-index:16; }.winter-mode .photo-modal { z-index:20; }.winter-mode .error-overlay { z-index:11;inset:auto 20px 205px;max-width:420px;max-height:150px;overflow:auto;pointer-events:none; }.winter-mode .error-overlay strong { font-size:15px; }.winter-mode .error-overlay p { font-size:14px; }
+@keyframes winter-rise { from { opacity:0;transform:translateY(15px); } to { opacity:1;transform:translateY(0); } }@keyframes winter-flight { to { transform:translate(180px,-120px) scale(.1);opacity:0; } }
+@media(min-width:1000px) { .winter-heading { top:24%; } }
+@media(max-width:700px) { .winter-header { top:max(20px,env(safe-area-inset-top));left:22px;right:22px;gap:12px; }.winter-wordmark { font-size:16px;letter-spacing:2px; }.winter-edition { display:none; }.winter-heading { top:13%;left:26px;max-width:82vw;width:auto; }.winter-heading h2 { font-size:29px;letter-spacing:3px;max-width:300px;margin:0 0 10px; }.winter-eyebrow { margin-bottom:10px; }.winter-subtitle { font-size:14px;max-width:80vw; }.winter-days { margin-top:10px;font-size:14px; }.winter-ornaments { right:20px;top:39%;gap:9px; }.winter-star { width:40px;height:40px;font-size:22px!important; }.winter-star:nth-child(2n) { margin-right:18px; }.winter-star-caption { right:75px;bottom:23%;font-size:12px;max-height:160px; }.winter-dock { width:calc(100% - 28px);bottom:calc(47px + env(safe-area-inset-bottom));padding:11px 4px;gap:0;justify-content:space-around;border-radius:18px; }.winter-nav { min-width:0;padding:5px 3px;gap:8px; }.winter-nav span:first-child { font-size:23px; }.winter-nav span:last-child { font-size:12px; }.winter-credit { bottom:calc(12px + env(safe-area-inset-bottom));font-size:10px; }.winter-toast { bottom:165px;padding:12px 18px;font-size:15px; }.winter-dialog-body { padding:35px 22px 26px; }.winter-dialog h2 { font-size:25px; }.winter-memory-grid { grid-template-columns:1fr; }.winter-memory { min-height:0;padding:18px; }.winter-memory-front { flex-direction:row;justify-content:space-between; }.winter-memory-symbol { font-size:32px;line-height:1; }.winter-memory-back img { height:190px; }.winter-photo-placeholder { height:65px; }.winter-gift-grid { gap:8px; }.winter-gift { padding:24px 4px; }.winter-gift-box { width:52px;height:52px;font-size:24px; }.winter-gift strong { font-size:17px; }.winter-gift small { font-size:12px; }.winter-response,.winter-date-result { padding:18px; }.winter-letter { font-size:17px; }.winter-frost-copy { top:24%; }.winter-mode .toolbar-restore { bottom:160px;right:20px; } }
+@media(max-height:560px) and (min-width:700px) { .winter-heading { top:22%; }.winter-heading h2 { font-size:28px; }.winter-subtitle { display:none; }.winter-ornaments { flex-direction:row;top:24%; }.winter-star-caption { display:none; }.winter-dock { bottom:35px;padding:6px 10px; }.winter-nav { flex-direction:row; }.winter-credit { bottom:8px; }.winter-frost-copy { top:10%; }.winter-frost-progress { bottom:95px; }.winter-frost-open { bottom:30px; } }
+@media(prefers-reduced-motion:reduce) { .winter *, .winter-dialog *, .winter-frost * { animation:none!important;transition:none!important; } }

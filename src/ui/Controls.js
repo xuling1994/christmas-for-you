@@ -1,7 +1,6 @@
 import { THEMES, THEME_ORDER } from '../config/themes.js';
 import { normalizeImageFile } from '../storage/PhotoStore.js';
 import { MAX_SHARE_PHOTOS, treeShareUrl } from '../storage/TreeShare.js';
-import { TreeShareDialog } from './TreeShareDialog.js';
 import { BlessingFinale } from './BlessingFinale.js';
 import {
   getFullscreenElement,
@@ -137,13 +136,9 @@ export class Controls {
       this.refreshPhotoUI();
     } else {
       this.storedPhotosReady = this._loadStoredPhotos();
-      new TreeShareDialog(() => ({
-        greeting: this.savedGreeting,
-        blessing: this.blessing,
-        themeId: this.experience.themeId,
-        photos: this.experience.photoWall.items.map((photo) => photo.dataUrl),
-        captureTree: () => this.experience.captureTreePosterFrame(),
-      }));
+      // Personal edition: local photos are not sent to the upstream author's backend.
+      document.getElementById('btn-tree-share').hidden = true;
+      document.getElementById('btn-tree-share-manage').hidden = true;
     }
 
     this.setToolbarHidden(true);
