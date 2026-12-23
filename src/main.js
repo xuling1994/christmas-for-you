@@ -6,12 +6,17 @@ import { setupMobileLandscape } from './ui/MobileLandscape.js';
 import { SoundEngine } from './audio/SoundEngine.js';
 import { PhotoStore } from './storage/PhotoStore.js';
 import { readTreeShare, treeShareUrl } from './storage/TreeShare.js';
+import { RomanceExperience } from './ui/RomanceExperience.js';
+
+document.body.classList.add('winter-mode');
+const romance = new RomanceExperience();
 
 const canvas = document.getElementById('scene');
 const errorOverlay = document.getElementById('webgl-error');
 const errorTitle = document.getElementById('webgl-error-title');
 const errorText = document.getElementById('webgl-error-text');
-const sharedId = new URL(location.href).searchParams.get('s');
+// This personal edition is self-contained; it never reads the original author's cloud shares.
+const sharedId = null;
 let sharedTree;
 
 function showFatalError(msg) {
@@ -98,7 +103,6 @@ async function start() {
     },
     onIntroReveal: () => document.body.classList.remove('intro-pending'),
     onIntroComplete: () => {
-      controls?.playIntroPoetry();
       syncPlayback();
       handController.schedulePreload();
     },
@@ -153,6 +157,8 @@ async function start() {
     sound,
     onOpeningPlaybackChange: syncPlayback,
   });
+
+  romance.attach(experience, controls, sound);
 
   landscape = setupMobileLandscape(
     document.getElementById('btn-landscape'),
