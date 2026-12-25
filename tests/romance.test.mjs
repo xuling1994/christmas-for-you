@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 
 const source = (await readFile(new URL('../src/ui/RomanceExperience.js', import.meta.url), 'utf8'))
   .replace("import './romance.css';", '')
+  .replace("'../storage/PhotoStore.js'", JSON.stringify(new URL('../src/storage/PhotoStore.js', import.meta.url).href))
   .replace("'../config/romance.js'", JSON.stringify(new URL('../src/config/romance.js', import.meta.url).href))
   .replace('import.meta.env.BASE_URL', "'/christmas-for-you/'");
 const { RomanceExperience } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
@@ -41,10 +42,10 @@ test('all gifts are available immediately and collecting a star twice does not d
 test('memory cards reveal stories and keep a unique persistent discovery count', t => {
   const { app } = setup(t); app.gallery();
   const cards = [...document.querySelectorAll('.winter-memory')]; cards.forEach(b => { b.click(); b.click(); });
-  assert.equal(app.memories.size, 3);
+  assert.equal(app.memories.size, 10);
   assert.equal(cards[0].getAttribute('aria-expanded'), 'true');
   assert.equal(cards[0].querySelector('.winter-memory-back').hidden, false);
-  assert.match(document.querySelector('.winter-progress').textContent, /3 \/ 3/);
+  assert.match(document.querySelector('.winter-progress').textContent, /10 \/ 10/);
 });
 
 test('switching between dialogs does not let the previous close event break the next dialog', async t => {
@@ -90,4 +91,40 @@ test('frost requires clearing distinct areas rather than tapping one spot repeat
 test('invalid saved collections do not crash the experience', t => {
   const { app } = setup(t, { stars: [null, -1, 100, '0'], memories: {} });
   assert.equal(app.stars.size, 0); assert.equal(app.memories.size, 0);
+});
+
+
+test('photo selection supports zero, subsets, and reloading', t => {
+  const { app, window } = setup(t); app.choosePhotos();
+  const inputs = [...document.querySelectorAll('.winter-photo-selector input')];
+  assert.equal(inputs.length, 10); inputs.forEach((input, i) => input.checked = i < 2);
+  document.querySelector('.winter-photo-selector').dispatchEvent(new window.Event('submit', { cancelable: true }));
+  assert.equal(document.querySelectorAll('.winter-memory').length, 2);
+  app.choosePhotos(); document.querySelectorAll('.winter-photo-selector input').forEach(input => input.checked = false);
+  document.querySelector('.winter-photo-selector').dispatchEvent(new window.Event('submit', { cancelable: true }));
+  assert.equal(document.querySelectorAll('.winter-memory').length, 0);
+  assert.deepEqual(JSON.parse(localStorage.getItem('winter-letter-v1')).selectedPhotoIds, []);
+});
+
+test('album editing saves text, ordering and visibility', t => {
+  const {app}=setup(t); app.editPhotos();
+  const fields=document.querySelectorAll('.winter-edit-field input');
+  fields[0].value='我们的合照'; fields[0].dispatchEvent(new window.Event('input'));
+  const controls=[...document.querySelectorAll('.winter-edit-row button')];
+  controls.find(b=>b.textContent==='下移').click();
+  document.querySelector('.winter-visible-choice input').click();
+  [...document.querySelectorAll('.winter-album-actions button')].find(b=>b.textContent==='保存并预览').click();
+  const saved=JSON.parse(localStorage.getItem('winter-letter-v1'));
+  assert.equal(saved.album[1].title,'我们的合照');
+  assert.equal(saved.album[0].enabled,false);
+  assert.equal(document.querySelectorAll('.winter-memory').length,9);
+});
+
+test('reordering keeps unsaved visibility choices', t => {
+  const {app}=setup(t); app.editPhotos();
+  document.querySelector('.winter-visible-choice input').click();
+  [...document.querySelectorAll('.winter-edit-row button')].find(b=>b.textContent==='下移').click();
+  assert.equal(document.querySelectorAll('.winter-visible-choice input')[1].checked,false);
+  [...document.querySelectorAll('.winter-album-actions button')].find(b=>b.textContent==='保存并预览').click();
+  assert.equal(JSON.parse(localStorage.getItem('winter-letter-v1')).album[1].enabled,false);
 });
